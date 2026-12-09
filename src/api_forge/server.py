@@ -160,7 +160,7 @@ class _Handler(BaseHTTPRequestHandler):
         if parts == ["credits"] and self.command == "GET":
             threshold = _query_int(query, "threshold", 0)
             return 200, {
-                "unit": "internal_api_forge_credits",
+                "unit": "api_forge_credits",
                 "balances": ledger.balances(),
                 "alerts": ledger.alerts(threshold=threshold),
                 "note": "Balances come only from evidenced earn entries; see docs/CREDITS.md.",

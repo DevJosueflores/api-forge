@@ -1,4 +1,4 @@
-"""Internal credit ledger and routing budget.
+"""Credit ledger for real evidenced events and routing.
 
 API Forge records credits only from real, verifiable events: an official
 provider reward/referral/marketplace mechanism, an official balance returned
@@ -69,7 +69,7 @@ def validate_account(account: Any) -> str:
 
 def validate_amount(amount: Any) -> int:
     if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
-        raise BadRequest("amount must be a positive integer number of internal credits")
+        raise BadRequest("amount must be a positive integer number of credits")
     return amount
 
 
@@ -177,7 +177,7 @@ class CreditLedger:
             balance_after = balance + amount if kind == "earn" else balance - amount
             if balance_after < 0:
                 raise Conflict(
-                    f"insufficient internal credits for {account}: balance {balance}, cost {amount}"
+                    f"insufficient credits for {account}: balance {balance}, cost {amount}"
                 )
             payload: dict[str, Any] = {
                 "sequence": len(self._entries) + 1,

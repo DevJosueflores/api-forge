@@ -79,7 +79,7 @@ def build_parser() -> argparse.ArgumentParser:
             command.add_argument(
                 "--credits-ledger",
                 default=os.environ.get("API_FORGE_CREDITS_LEDGER"),
-                help="append-only internal credit ledger path (env: API_FORGE_CREDITS_LEDGER)",
+                help="append-only credit ledger path (env: API_FORGE_CREDITS_LEDGER)",
             )
 
     credits = subparsers.add_parser(
@@ -92,7 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     credit_sub = credits.add_subparsers(dest="credits_command", required=True)
     for name in ("earn", "spend"):
-        item = credit_sub.add_parser(name, help=f"{name} internal credits")
+        item = credit_sub.add_parser(name, help=f"{name} credits")
         item.add_argument("account")
         item.add_argument("amount", type=int)
         item.add_argument("--reason", required=True)
@@ -191,7 +191,7 @@ def _run_credits(args: argparse.Namespace) -> int:
         print(json.dumps(entry.to_dict(), indent=2, ensure_ascii=False))
     elif args.credits_command == "balance":
         print(json.dumps({
-            "unit": "internal_api_forge_credits",
+            "unit": "api_forge_credits",
             "balances": ledger.balances(),
             "alerts": ledger.alerts(threshold=args.threshold),
             "note": "Balances come only from evidenced earn entries; see docs/CREDITS.md.",
