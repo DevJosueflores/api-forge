@@ -1,6 +1,6 @@
 # Claude Code integration (priority)
 
-API Forge is built primarily for Claude Code workflows. The priority contribution
+API Forge is a real, working tool — not a demo — built primarily for Claude Code workflows. The priority contribution
 track is a reviewed Claude Code integration that lets Claude Code-oriented clients use
 the real APIs API Forge generates from connected source structure.
 
@@ -13,7 +13,7 @@ the real APIs API Forge generates from connected source structure.
 - The evidenced credit ledger can record balances, alerts, and routing advice
   for minimizing consumption.
 
-See [PROOF.md](PROOF.md) for a reproducible demo with commands and verified outputs.
+See [PROOF.md](PROOF.md) for a reproducible starter walkthrough (sample data only) with commands and verified outputs.
 
 These are generic, tested integration surfaces. They are **not** an official
 Claude Code/Anthropic connector, and API Forge does not claim Anthropic endorsement.

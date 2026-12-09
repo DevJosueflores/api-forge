@@ -7,7 +7,7 @@ from pathlib import Path
 
 from api_forge.connectors import SQLiteConnector
 from api_forge.credits import CreditLedger
-from api_forge.demo import create_demo_database
+from api_forge.starter import create_starter_database
 from api_forge.errors import BadRequest, Conflict
 from api_forge.server import make_server
 
@@ -80,7 +80,7 @@ class CreditLedgerTests(unittest.TestCase):
         self.assertEqual(alert_accounts, {"cheap", "empty"})
 
     def test_credit_http_endpoints(self):
-        db = create_demo_database(Path(self.tmp.name) / "demo.db")
+        db = create_starter_database(Path(self.tmp.name) / "starter.db")
         server = make_server(
             SQLiteConnector(db), "127.0.0.1", 0, credit_ledger=self.ledger
         )

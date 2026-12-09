@@ -6,8 +6,8 @@
 
 *Connectors → scan → OpenAPI → real API → **CLAUDE CODE** (priority integration).*
 
-API Forge is a Python project, built primarily for Claude Code workflows, for
-generating a real HTTP API from the real structure of a connected source. It is not a mock or synthetic API generator:
+API Forge is a real, working Python tool — not a demo — built primarily for
+Claude Code workflows to generate a real HTTP API from the real structure of a connected source. It is not a mock or synthetic API generator:
 the first connector scans an actual SQLite database, normalizes its tables,
 columns, types, primary keys, and foreign keys, generates an OpenAPI 3.1
 document from that scan, and serves real CRUD operations against the database.
@@ -47,7 +47,7 @@ Alpha MVP (`0.1.0`). Implemented today:
 - OpenAPI 3.1 generation.
 - Real stdlib HTTP server with list, get, create, replace, patch, and delete.
 - `/health` and `/openapi.json` endpoints.
-- CLI commands for demo data, scanning, OpenAPI generation, and serving.
+- CLI commands for starter data, scanning, OpenAPI generation, and serving.
 - Live schema refresh: new tables/columns appear in the API and OpenAPI
   document without restarting (1-second cache by default; configurable).
 - Generic Docker/Compose deployment path with environment variables and a
@@ -79,29 +79,30 @@ step is required for this walkthrough.
 git clone https://github.com/DevJosueflores/api-forge.git
 cd api-forge
 
-# 1. Create a real demo SQLite database (authors + books)
-PYTHONPATH=src python3 -m api_forge demo --db demo.db
-# Expected: Demo database created: demo.db
+# 1. Create a starter SQLite database (sample authors + books data only;
+#    API Forge itself is the real tool, and you can point it at your own database)
+PYTHONPATH=src python3 -m api_forge init --db starter.db
+# Expected: Starter database created: starter.db
 
 # 2. Scan its real structure (tables, columns, PKs, FKs)
-PYTHONPATH=src python3 -m api_forge scan --db demo.db
+PYTHONPATH=src python3 -m api_forge scan --db starter.db
 # Expected: connector "sqlite" with tables "authors" and "books"
 
 # 3. Generate the OpenAPI 3.1 document from the scan
-PYTHONPATH=src python3 -m api_forge openapi --db demo.db --out openapi.json
+PYTHONPATH=src python3 -m api_forge openapi --db starter.db --out openapi.json
 # Expected: OpenAPI document written: openapi.json
 #           (openapi: 3.1.0, paths /api/authors, /api/books, /health, ...)
 
-# 4. Run the test suite (13 tests: scan, OpenAPI, real HTTP CRUD,
+# 4. Run the test suite (14 tests: scan, OpenAPI, real HTTP CRUD,
 #    live schema refresh, CLI, credit ledger)
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-# Expected: Ran 13 tests ... OK
+# Expected: Ran 14 tests ... OK
 ```
 
 Then serve the generated API (terminal 1):
 
 ```bash
-PYTHONPATH=src python3 -m api_forge serve --db demo.db --host 127.0.0.1 --port 8000
+PYTHONPATH=src python3 -m api_forge serve --db starter.db --host 127.0.0.1 --port 8000
 # Expected: API Forge serving on http://127.0.0.1:8000 (Ctrl+C to stop)
 ```
 
@@ -155,15 +156,15 @@ requests are welcome; merging requires maintainer review and approval.
 
 | Path | What it is |
 | --- | --- |
-| `src/api_forge/cli.py` | CLI entry point: `demo`, `scan`, `openapi`, `serve` |
+| `src/api_forge/cli.py` | CLI entry point: `init`, `scan`, `openapi`, `serve` |
 | `src/api_forge/connectors/` | Connector contract (`base.py`), registry (`registry.py`), and the real SQLite connector (`sqlite.py`) |
 | `src/api_forge/models.py` | Normalized schema model every connector scans into |
 | `src/api_forge/openapi.py` | OpenAPI 3.1 generation from the scanned schema |
 | `src/api_forge/server.py` | Real HTTP CRUD server, `/health`, `/openapi.json`, live schema refresh |
 | `src/api_forge/credits.py` | Append-only, hash-chained credit ledger (real events only) |
-| `src/api_forge/demo.py` | Creates the demo SQLite database (`authors` + `books`) |
-| `tests/` | 13 tests: scanning, OpenAPI, real HTTP CRUD, schema refresh, CLI, credits |
-| `examples/demo.py` | Create the demo database from Python instead of the CLI |
+| `src/api_forge/starter.py` | Creates a starter SQLite database with sample data (`authors` + `books`) |
+| `tests/` | 14 tests: scanning, OpenAPI, real HTTP CRUD, schema refresh, CLI, credits |
+| `examples/starter_database.py` | Create the starter database from Python instead of the CLI |
 | `docs/PROOF.md` | Reproducible proof walkthrough with expected outputs |
 | `docs/CLAUDE_CODE.md` | Priority Claude Code integration track and its honest limits |
 | `docs/CONNECTORS.md` | Connector contract and lifecycle guide |
@@ -200,10 +201,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -e .
 
-api-forge demo --db demo.db
-api-forge scan --db demo.db
-api-forge openapi --db demo.db --out openapi.json
-api-forge serve --db demo.db --host 127.0.0.1 --port 8000
+api-forge init --db starter.db
+api-forge scan --db starter.db
+api-forge openapi --db starter.db --out openapi.json
+api-forge serve --db starter.db --host 127.0.0.1 --port 8000
 ```
 
 Then, in another terminal:
@@ -247,8 +248,8 @@ deployment remains secondary infrastructure; see [docs/CLOUD.md](docs/CLOUD.md).
 Without installing, run from the repository root with:
 
 ```bash
-PYTHONPATH=src python3 -m api_forge demo --db demo.db
-PYTHONPATH=src python3 -m api_forge serve --db demo.db
+PYTHONPATH=src python3 -m api_forge init --db starter.db
+PYTHONPATH=src python3 -m api_forge serve --db starter.db
 ```
 
 ## API behavior

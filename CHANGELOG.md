@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Presentation/CLI: API Forge is presented as a real, working tool, not a
+  demo. The documented database command is now `init` (starter sample data);
+  `sample`/`demo` remain hidden backward-compatible aliases.
+
 - Credit ledger: append-only hash-chained entries where `earn` requires a
   real verifiable event (official reward/referral/marketplace, verified
   savings, or official balance) with evidence, rule, and idempotency key;
@@ -29,5 +33,5 @@
 - Real SQLite schema scanner for tables, columns, types, primary keys, and foreign keys.
 - OpenAPI 3.1 generation from the scanned schema.
 - Real stdlib HTTP server with CRUD, health, and OpenAPI endpoints.
-- CLI commands: `demo`, `scan`, `openapi`, and `serve`.
+- CLI commands: `init`, `scan`, `openapi`, and `serve`.
 - Automated tests for scanning, OpenAPI generation, service validation, and real HTTP CRUD.

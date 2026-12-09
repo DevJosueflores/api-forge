@@ -1,25 +1,28 @@
 # Practical proof: API Forge really works
 
-This is a reproducible local proof, not a mockup. It uses the real SQLite
+API Forge is a real, working tool, not a demo or mockup. This is a reproducible local proof. It uses the real SQLite
 connector, a real database file, generated OpenAPI 3.1, and real HTTP CRUD.
 Claude Code is the priority integration/support target; this proof shows the
 tested OpenAPI/HTTP surface available today. It does **not** claim an official
 Claude Code/Anthropic connector or real Claude Code credits yet.
 
-## 1. Create and scan a real database
+## 1. Create starter data and scan the real database
+
+The starter database contains only sample data for trying the tool; API Forge
+itself is the real product and can scan and serve your own database instead.
 
 From the repository root, without installing:
 
 ```bash
-PYTHONPATH=src python3 -m api_forge demo --db demo.db
-PYTHONPATH=src python3 -m api_forge scan --db demo.db
-PYTHONPATH=src python3 -m api_forge openapi --db demo.db --out openapi.json
+PYTHONPATH=src python3 -m api_forge init --db starter.db
+PYTHONPATH=src python3 -m api_forge scan --db starter.db
+PYTHONPATH=src python3 -m api_forge openapi --db starter.db --out openapi.json
 ```
 
 Verified output includes:
 
 ```text
-Demo database created: demo.db
+Starter database created: starter.db
 OpenAPI document written: openapi.json
 ```
 
@@ -40,7 +43,7 @@ The generated document reports `openapi: 3.1.0` with paths:
 Terminal 1:
 
 ```bash
-PYTHONPATH=src python3 -m api_forge serve --db demo.db --host 127.0.0.1 --port 8000
+PYTHONPATH=src python3 -m api_forge serve --db starter.db --host 127.0.0.1 --port 8000
 ```
 
 Expected startup line:
@@ -75,14 +78,14 @@ Verified responses:
 
 Create returns HTTP `201`, patch returns HTTP `200`, and delete returns HTTP
 `204` with no body. These operations write to the SQLite database; restarting
-the server does not reset them unless you recreate the demo database.
+the server does not reset them unless you recreate the starter database.
 
 ## 3. Live schema refresh proof
 
 While the server is running, add a table to the same database:
 
 ```bash
-python3 -c "import sqlite3; sqlite3.connect('demo.db').execute('CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL)').connection.commit()"
+python3 -c "import sqlite3; sqlite3.connect('starter.db').execute('CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL)').connection.commit()"
 curl http://127.0.0.1:8000/api/notes
 ```
 
@@ -100,7 +103,7 @@ The new table is also added to `/openapi.json` without restarting API Forge.
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The current suite contains 13 tests covering schema scanning, OpenAPI,
+The current suite contains 14 tests covering schema scanning, OpenAPI,
 real HTTP CRUD, live schema refresh, CLI behavior, and the evidenced credit
 ledger. GitHub Actions runs the suite on Python 3.10, 3.11, 3.12, and 3.13
 for pushes and pull requests.

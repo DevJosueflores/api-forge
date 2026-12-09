@@ -87,7 +87,7 @@ registry.register("example", ExampleConnector)
 
 ## Quality, security, and test checklist
 
-- [ ] Scans real structure; no hardcoded demo schema and no mock behavior.
+- [ ] Scans real structure; no hardcoded starter schema and no mock behavior.
 - [ ] Table/column identifiers come only from the scanned allowlist and are
       quoted using the source dialect's rules.
 - [ ] Every user value is a bound parameter; no string-built values in SQL.

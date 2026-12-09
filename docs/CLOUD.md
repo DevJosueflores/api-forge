@@ -7,7 +7,7 @@ tested adapter for a specific cloud provider or an official Claude Code/Anthropi
 connector. Provider-specific work should land as reviewed connectors,
 deployment recipes, or clients with reproducible tests.
 
-## Run with Docker Compose (local demo)
+## Run with Docker Compose (local starter setup)
 
 ```bash
 docker compose up --build
@@ -16,9 +16,9 @@ curl http://127.0.0.1:8000/openapi.json
 curl http://127.0.0.1:8000/api/authors
 ```
 
-Compose creates the demo SQLite database in a named volume only if it does not
+API Forge is a real, working tool, not a demo. Compose creates a starter SQLite database with sample data in a named volume only if it does not
 exist. For a real deployment, provision or mount the real database through the
-platform and run `api-forge serve`; do not treat demo bootstrap as a production
+platform and run `api-forge serve`; the starter data is only for trying the tool, not a production
 data strategy.
 
 ## Build and run the image directly
@@ -27,7 +27,7 @@ data strategy.
 docker build -t api-forge .
 docker volume create api-forge-data
 docker run --rm -v api-forge-data:/data api-forge \
-  api-forge demo --db /data/demo.db
+  api-forge init --db /data/starter.db
 docker run --rm -p 8000:8000 -v api-forge-data:/data api-forge
 ```
 
@@ -40,7 +40,7 @@ CLI flags override environment variables.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `API_FORGE_CONNECTOR` | `sqlite` | Registered connector name |
-| `API_FORGE_DB` | none for CLI; `/data/demo.db` in Docker | Connector target/database path |
+| `API_FORGE_DB` | none for CLI; `/data/starter.db` in Docker | Connector target/database path |
 | `API_FORGE_HOST` | `127.0.0.1`; `0.0.0.0` in Docker | Bind host |
 | `API_FORGE_PORT` | `8000` | Bind port |
 | `PORT` | fallback if `API_FORGE_PORT` is unset | Common cloud-platform port |

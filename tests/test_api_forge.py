@@ -10,7 +10,7 @@ from unittest.mock import patch
 from pathlib import Path
 
 from api_forge.connectors import SQLiteConnector, default_registry
-from api_forge.demo import create_demo_database
+from api_forge.starter import create_starter_database
 from api_forge.errors import BadRequest
 from api_forge.openapi import generate_openapi
 from api_forge.cli import build_parser
@@ -20,7 +20,7 @@ from api_forge.server import make_server
 class ApiForgeTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.db = create_demo_database(Path(self.tmp.name) / "demo.db")
+        self.db = create_starter_database(Path(self.tmp.name) / "starter.db")
         self.connector = SQLiteConnector(self.db)
 
     def tearDown(self):
@@ -163,6 +163,12 @@ class ApiForgeTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=5)
+
+    def test_cli_init_is_primary_starter_command(self):
+        parser = build_parser()
+        self.assertEqual(parser.parse_args(["init"]).command, "init")
+        self.assertEqual(parser.parse_args(["init"]).db, "starter.db")
+        self.assertNotIn("demo", parser.format_help())
 
     def test_cli_cloud_environment_defaults(self):
         env = {

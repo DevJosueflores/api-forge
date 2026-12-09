@@ -1,4 +1,4 @@
-"""Command-line interface: demo, scan, openapi, serve, and credits."""
+"""Command-line interface: init, scan, openapi, serve, and credits."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 from .connectors.registry import default_registry
 from .credits import CreditLedger
 from .errors import ApiForgeError
-from .demo import create_demo_database
+from .starter import create_starter_database
 from .openapi import generate_openapi
 from .server import make_server
 
@@ -36,8 +36,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="api-forge", description="Forge a real API from a scanned source.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    demo = subparsers.add_parser("demo", help="create the demo SQLite database")
-    demo.add_argument("--db", default="demo.db", help="database path to create")
+    init = subparsers.add_parser(
+        "init", help="create a starter SQLite database with sample data"
+    )
+    init.add_argument("--db", default="starter.db", help="database path to create")
 
     for name, help_text in (
         ("scan", "scan and print the normalized schema as JSON"),
@@ -124,6 +126,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Hidden backward-compatible aliases; `init` is the documented command.
+    if argv is None:
+        argv = sys.argv[1:]
+    argv = list(argv)
+    if argv and argv[0] in ("sample", "demo"):
+        argv[0] = "init"
     args = build_parser().parse_args(argv)
     if args.command == "credits":
         try:
@@ -131,9 +139,9 @@ def main(argv: list[str] | None = None) -> int:
         except (ApiForgeError, ValueError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
-    if args.command == "demo":
-        path = create_demo_database(args.db)
-        print(f"Demo database created: {path}")
+    if args.command == "init":
+        path = create_starter_database(args.db)
+        print(f"Starter database created: {path}")
         return 0
 
     connector = default_registry().create(args.connector, args.db)

@@ -64,8 +64,8 @@ api-forge credits --ledger credits.jsonl route \
 Enable the ledger when serving:
 
 ```bash
-API_FORGE_CREDITS_LEDGER=credits.jsonl api-forge serve --db demo.db
-# or: api-forge serve --db demo.db --credits-ledger credits.jsonl
+API_FORGE_CREDITS_LEDGER=credits.jsonl api-forge serve --db starter.db
+# or: api-forge serve --db starter.db --credits-ledger credits.jsonl
 ```
 
 | Method | Route | Meaning |

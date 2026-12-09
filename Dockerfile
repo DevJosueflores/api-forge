@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     API_FORGE_HOST=0.0.0.0 \
     API_FORGE_PORT=8000 \
-    API_FORGE_DB=/data/demo.db \
+    API_FORGE_DB=/data/starter.db \
     API_FORGE_SCHEMA_REFRESH_SECONDS=1
 
 WORKDIR /app
@@ -22,6 +22,6 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD python -c "import os,urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('API_FORGE_PORT','8000')}/health\", timeout=3)"
 
-# The default database path is for a mounted demo/local database. Create it
-# explicitly (api-forge demo --db /data/demo.db) or mount a real database.
+# The default database path is for a mounted starter/local database. Create it
+# explicitly (api-forge init --db /data/starter.db) or mount a real database.
 CMD ["api-forge", "serve"]

@@ -43,8 +43,8 @@ without implemented, tested evidence.
 ## 6. TypeScript client
 
 Generate or hand-write a small TypeScript client from the OpenAPI document,
-with typed table resources, error handling, and an example against the demo
-server. Keep generated code reproducible and documented.
+with typed table resources, error handling, and an example against a server started from the starter
+database. Keep generated code reproducible and documented.
 
 ## 7. Documentation and translations
 
