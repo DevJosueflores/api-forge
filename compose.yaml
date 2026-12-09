@@ -1,0 +1,25 @@
+services:
+  api-forge:
+    build: .
+    environment:
+      API_FORGE_CONNECTOR: sqlite
+      API_FORGE_DB: /data/demo.db
+      API_FORGE_HOST: 0.0.0.0
+      API_FORGE_PORT: "8000"
+      API_FORGE_SCHEMA_REFRESH_SECONDS: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - api-forge-data:/data
+    # Local demo bootstrap only. For a real deployment, mount/provision the
+    # database through your platform and run only `api-forge serve`.
+    command: ["sh", "-c", "test -f /data/demo.db || api-forge demo --db /data/demo.db; exec api-forge serve"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  api-forge-data:

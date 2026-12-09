@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">API Forge architecture loop</title>
+  <desc id="desc">Connectors scan real structure, the API Forge core normalizes the schema, and generates OpenAPI plus a real API for cloud, Muse, and other platforms.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+    </marker>
+    <style>
+      .bg { fill: #fff; }
+      .box { fill: #fff; stroke: #000; stroke-width: 3; }
+      .core { fill: #000; stroke: #000; stroke-width: 3; }
+      .line { fill: none; stroke: #000; stroke-width: 3; marker-end: url(#arrow); }
+      .thin { fill: none; stroke: #000; stroke-width: 2; }
+      .title { font: 700 30px Arial, Helvetica, sans-serif; fill: #000; letter-spacing: 2px; }
+      .label { font: 700 21px Arial, Helvetica, sans-serif; fill: #000; text-anchor: middle; letter-spacing: 1px; }
+      .small { font: 400 17px Arial, Helvetica, sans-serif; fill: #000; text-anchor: middle; }
+      .core-label { font: 700 25px Arial, Helvetica, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 1px; }
+      .core-small { font: 400 17px Arial, Helvetica, sans-serif; fill: #fff; text-anchor: middle; }
+      .pulse { fill: none; stroke: #000; stroke-width: 2; opacity: .35; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="520"/>
+  <text class="title" x="60" y="58">API FORGE</text>
+  <text x="60" y="88" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#000">CONNECTORS MEET · STRUCTURE IS SCANNED · A REAL API IS FORGED</text>
+
+  <!-- Flow paths -->
+  <path id="p1" class="line" d="M 238 250 L 318 250"/>
+  <path id="p2" class="line" d="M 478 250 L 548 250"/>
+  <path id="p3" class="line" d="M 718 250 L 788 250"/>
+  <path id="p4" class="line" d="M 948 250 L 1018 250"/>
+  <path class="thin" d="M 1098 330 L 1098 438 L 140 438 L 140 342" marker-end="url(#arrow)"/>
+  <text class="small" x="620" y="468">LIVE REQUESTS · REAL DATA · CONTINUOUS EXCHANGE</text>
+
+  <!-- Connectors -->
+  <rect class="box" x="58" y="170" width="180" height="160"/>
+  <circle cx="148" cy="218" r="27" fill="none" stroke="#000" stroke-width="3"/>
+  <circle cx="148" cy="218" r="7" fill="#000"/>
+  <path class="thin" d="M148 191 L148 168 M148 245 L148 268 M121 218 L98 218 M175 218 L198 218"/>
+  <text class="label" x="148" y="292">CONNECTORS</text>
+  <text class="small" x="148" y="316">SQLite today</text>
+
+  <!-- Scanner -->
+  <rect class="box" x="318" y="170" width="160" height="160"/>
+  <path class="thin" d="M356 205 h84 M356 232 h84 M356 259 h84"/>
+  <circle cx="356" cy="205" r="5" fill="#000"/><circle cx="356" cy="232" r="5" fill="#000"/><circle cx="356" cy="259" r="5" fill="#000"/>
+  <text class="label" x="398" y="292">SCANNER</text>
+  <text class="small" x="398" y="316">schema · PK · FK</text>
+
+  <!-- Core -->
+  <circle class="pulse" cx="633" cy="250" r="92">
+    <animate attributeName="r" values="86;98;86" dur="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;0.08;0.35" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <polygon class="core" points="633,158 713,204 713,296 633,342 553,296 553,204"/>
+  <polygon points="633,190 682,218 682,282 633,310 584,282 584,218" fill="none" stroke="#fff" stroke-width="2"/>
+  <text class="core-label" x="633" y="246">API FORGE</text>
+  <text class="core-small" x="633" y="274">CORE</text>
+
+  <!-- OpenAPI / API -->
+  <rect class="box" x="788" y="170" width="160" height="160"/>
+  <path class="thin" d="M828 205 h80 M828 232 h80 M828 259 h52"/>
+  <text class="label" x="868" y="292">OPENAPI</text>
+  <text class="small" x="868" y="316">+ real CRUD API</text>
+
+  <!-- Platforms -->
+  <rect class="box" x="1018" y="170" width="140" height="160"/>
+  <circle cx="1088" cy="218" r="30" fill="none" stroke="#000" stroke-width="3"/>
+  <path class="thin" d="M1058 218 h60 M1088 188 c18 20 18 40 0 60 M1088 188 c-18 20-18 40 0 60"/>
+  <text class="label" x="1088" y="292">CLOUD</text>
+  <text class="small" style="font-size:15px" x="1088" y="316">Muse · platforms</text>
+
+  <!-- Moving packets -->
+  <circle r="8" fill="#000"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+  <circle r="8" fill="#000"><animateMotion dur="1.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+  <circle r="8" fill="#000"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+  <circle r="8" fill="#000"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+</svg>
