@@ -1,10 +1,10 @@
 # Credits from real connector events
 
-The priority goal is Claude: connectors and platforms work together so
-completed work can earn or preserve usable credit for Claude through
+The priority goal is Claude Code: connectors and platforms work together so
+completed work can earn or preserve usable credit for Claude Code through
 mechanisms that actually exist, balances add up across connectors, low
 balances raise alerts, and tasks route to alternative connectors to minimize
-Claude consumption. No official Claude/Anthropic connector or real Claude
+Claude Code consumption. No official Claude Code/Anthropic connector or real Claude Code
 credits exist in API Forge yet.
 
 ## The non-negotiable rule

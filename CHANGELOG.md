@@ -15,9 +15,9 @@
   regression test for a new table and column appearing in API/OpenAPI.
 - Connector guide, contributor tracks, prepared contributor issue drafts,
   GitHub issue/PR templates, and Python CI workflow.
-- Claude-first direction: Claude integration and evidenced Claude/provider
-  credits are the priority contributor tracks. No official Claude/Anthropic
-  connector or real Claude credits are claimed yet.
+- Claude Code-first direction: Claude Code integration and evidenced Claude Code/provider
+  credits are the priority contributor tracks. No official Claude Code/Anthropic
+  connector or real Claude Code credits are claimed yet.
 - Secondary generic cloud deployment path: Dockerfile, Compose example,
   environment-variable configuration, healthcheck, and OpenAPI consumption
   guide.

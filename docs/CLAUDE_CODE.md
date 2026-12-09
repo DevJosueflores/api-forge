@@ -1,7 +1,7 @@
-# Claude integration (priority)
+# Claude Code integration (priority)
 
-API Forge is built primarily for Claude workflows. The priority contribution
-track is a reviewed Claude integration that lets Claude-oriented clients use
+API Forge is built primarily for Claude Code workflows. The priority contribution
+track is a reviewed Claude Code integration that lets Claude Code-oriented clients use
 the real APIs API Forge generates from connected source structure.
 
 ## Available today
@@ -14,25 +14,25 @@ the real APIs API Forge generates from connected source structure.
   for minimizing consumption.
 
 These are generic, tested integration surfaces. They are **not** an official
-Claude/Anthropic connector, and API Forge does not claim Anthropic endorsement.
+Claude Code/Anthropic connector, and API Forge does not claim Anthropic endorsement.
 
 ## Priority work for contributors
 
-1. Build Claude integration recipes/adapters only on official, permitted
+1. Build Claude Code integration recipes/adapters only on official, permitted
    Anthropic surfaces, with reproducible smoke/integration tests.
 2. Document authentication, secret handling, TLS or an equivalent protected
    transport, rate limits, and failure behavior before claiming support.
-3. Keep generated OpenAPI and route allowlists explicit so Claude clients call
+3. Keep generated OpenAPI and route allowlists explicit so Claude Code clients call
    only reviewed operations.
-4. Add Claude-focused cost models and routing that prefer local or alternative
+4. Add Claude Code-focused cost models and routing that prefer local or alternative
    connectors when they can complete a task with verified savings.
 
 Generic cloud/container deployment is secondary supporting infrastructure;
 see [CLOUD.md](CLOUD.md).
 
-## Claude credits: truthful boundary
+## Claude Code credits: truthful boundary
 
-No real Claude credits exist in API Forge yet. Credits may be recorded only
+No real Claude Code credits exist in API Forge yet. Credits may be recorded only
 from real, verifiable events through official, permitted Anthropic/provider
 mechanisms where they exist, verified savings with receipts, or official
 balances returned by permitted APIs. Every `earn` entry requires evidence,

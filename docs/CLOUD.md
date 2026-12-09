@@ -1,9 +1,9 @@
 # Generic cloud deployment (secondary infrastructure)
 
-Claude integration is API Forge's priority contribution track; see
-[CLAUDE.md](CLAUDE.md). This document covers only the secondary, generic
+Claude Code integration is API Forge's priority contribution track; see
+[CLAUDE_CODE.md](CLAUDE_CODE.md). This document covers only the secondary, generic
 container/OpenAPI deployment path. The current MVP does **not** yet include a
-tested adapter for a specific cloud provider or an official Claude/Anthropic
+tested adapter for a specific cloud provider or an official Claude Code/Anthropic
 connector. Provider-specific work should land as reviewed connectors,
 deployment recipes, or clients with reproducible tests.
 
@@ -54,7 +54,7 @@ API_FORGE_DB=/data/app.db API_FORGE_HOST=0.0.0.0 PORT=9000 \
   api-forge serve
 ```
 
-## How Claude clients and other platforms consume the deployed API
+## How Claude Code clients and other platforms consume the deployed API
 
 1. Deploy API Forge behind the platform's reviewed TLS/authentication controls.
 2. Point the platform or client generator at `GET /openapi.json`.
@@ -66,7 +66,7 @@ API_FORGE_DB=/data/app.db API_FORGE_HOST=0.0.0.0 PORT=9000 \
    their imported OpenAPI document to discover new tables/columns.
 
 This generic OpenAPI contract is the integration surface available today. An
-official Claude/Anthropic adapter is only supported after it is implemented
+official Claude Code/Anthropic adapter is only supported after it is implemented
 and tested through official, permitted surfaces;
 prepared work is listed in [CONTRIBUTOR_ISSUES.md](CONTRIBUTOR_ISSUES.md).
 

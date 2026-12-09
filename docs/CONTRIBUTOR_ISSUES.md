@@ -29,15 +29,15 @@ Add allowlisted filters/sorting and stable pagination semantics without letting
 clients inject identifiers or operators. Document the query language in
 OpenAPI and test invalid fields/operators.
 
-## 5. Claude integration recipes and adapters (priority)
+## 5. Claude Code integration recipes and adapters (priority)
 
-Build the priority Claude integration track from `docs/CLAUDE.md`: reviewed
-recipes/adapters that let Claude-oriented clients consume API Forge through
+Build the priority Claude Code integration track from `docs/CLAUDE_CODE.md`: reviewed
+recipes/adapters that let Claude Code-oriented clients consume API Forge through
 official, permitted Anthropic surfaces and the generated OpenAPI/HTTP API.
 Include authentication in front of the server, secret handling, and a
 reproducible smoke/integration test. Generic cloud/container deployment
 recipes are secondary supporting infrastructure. Do not claim an official
-Claude/Anthropic connector, named provider support, or production readiness
+Claude Code/Anthropic connector, named provider support, or production readiness
 without implemented, tested evidence.
 
 ## 6. TypeScript client
@@ -58,17 +58,17 @@ Explore safe, opt-in expansion of foreign-key relationships with depth/result
 limits, allowlisted relations, OpenAPI documentation, and tests for cycles and
 missing referenced rows.
 
-## 9. Real credits for Claude from official connector events (priority)
+## 9. Real credits for Claude Code from official connector events (priority)
 
-Build adapters so connectors can earn or preserve usable credit for Claude
+Build adapters so connectors can earn or preserve usable credit for Claude Code
 only through real, official mechanisms (official Anthropic/provider
 reward/referral/marketplace programs where they exist, verified savings, or
-official balances via permitted APIs). No official Claude connector or real
-Claude credits exist in API Forge yet. Every credited event must carry
+official balances via permitted APIs). No official Claude Code connector or real
+Claude Code credits exist in API Forge yet. Every credited event must carry
 evidence/receipt, origin, rule, and idempotency key; balances sum across
 connectors, low balances alert, and routing minimizes consumption. Also:
 transactional storage for multi-process writers, richer cost models, and
-alert webhooks. No farming, synthetic credit presented as real Claude credit,
+alert webhooks. No farming, synthetic credit presented as real Claude Code credit,
 or bypassing
 quotas/terms. Include tests for evidence validation, duplicate events,
 tamper detection, insufficient balance, and routing. See `docs/CREDITS.md`.
