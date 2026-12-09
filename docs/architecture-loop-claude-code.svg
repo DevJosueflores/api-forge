@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
-  <title id="title">API Forge architecture loop</title>
+  <title id="title">API Forge architecture loop for Claude Code</title>
   <desc id="desc">Connectors scan real structure, the API Forge core normalizes the schema, and generates OpenAPI plus a real API primarily for Claude Code and other platforms.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -28,7 +28,7 @@
   <path id="p1" class="line" d="M 238 250 L 318 250"/>
   <path id="p2" class="line" d="M 478 250 L 548 250"/>
   <path id="p3" class="line" d="M 718 250 L 788 250"/>
-  <path id="p4" class="line" d="M 948 250 L 1018 250"/>
+  <path id="p4" class="line" d="M 948 250 L 1008 250"/>
   <path class="thin" d="M 1098 330 L 1098 438 L 140 438 L 140 342" marker-end="url(#arrow)"/>
   <text class="small" x="620" y="468">LIVE REQUESTS · REAL DATA · CONTINUOUS EXCHANGE</text>
 
@@ -63,12 +63,11 @@
   <text class="label" x="868" y="292">OPENAPI</text>
   <text class="small" x="868" y="316">+ real CRUD API</text>
 
-  <!-- Platforms -->
-  <rect class="box" x="1018" y="170" width="140" height="160"/>
-  <circle cx="1088" cy="218" r="30" fill="none" stroke="#000" stroke-width="3"/>
-  <path class="thin" d="M1058 218 h60 M1088 188 c18 20 18 40 0 60 M1088 188 c-18 20-18 40 0 60"/>
-  <text class="label" style="font-size:17px" x="1088" y="292">CLAUDE CODE</text>
-  <text class="small" style="font-size:15px" x="1088" y="316">priority · platforms</text>
+  <!-- Claude Code: the priority destination -->
+  <rect x="1008" y="170" width="160" height="160" fill="#000" stroke="#000" stroke-width="3"/>
+  <text x="1088" y="222" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1">CLAUDE</text>
+  <text x="1088" y="264" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="4">CODE</text>
+  <text x="1088" y="300" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#fff" text-anchor="middle">priority integration</text>
 
   <!-- Moving packets -->
   <circle r="8" fill="#000"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>

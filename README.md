@@ -2,7 +2,7 @@
 
 **Connectors meet. Structure is scanned. A real API is forged.**
 
-![API Forge architecture loop: connectors scan schema into the core, generating OpenAPI and a real API primarily for Claude Code and other platforms](docs/architecture-loop.svg)
+![API Forge architecture loop: connectors scan schema into the core, generating OpenAPI and a real API primarily for Claude Code and other platforms](docs/architecture-loop-claude-code.svg)
 
 API Forge is a Python project, built primarily for Claude Code workflows, for
 generating a real HTTP API from the real structure of a connected source. It is not a mock or synthetic API generator:
