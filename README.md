@@ -109,7 +109,7 @@ curl http://127.0.0.1:8000/health
 curl http://127.0.0.1:8000/openapi.json
 ```
 
-Internal credits can be enabled with
+Credits can be enabled with
 `API_FORGE_CREDITS_LEDGER=credits.jsonl` or `--credits-ledger credits.jsonl`,
 exposing `/credits`, `/credits/history`, `/credits/entries`, and
 `/credits/route`. Earn entries require real-event evidence; without an
