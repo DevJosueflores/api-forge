@@ -13,6 +13,8 @@ the real APIs API Forge generates from connected source structure.
 - The evidenced credit ledger can record balances, alerts, and routing advice
   for minimizing consumption.
 
+See [PROOF.md](PROOF.md) for a reproducible demo with commands and verified outputs.
+
 These are generic, tested integration surfaces. They are **not** an official
 Claude Code/Anthropic connector, and API Forge does not claim Anthropic endorsement.
 

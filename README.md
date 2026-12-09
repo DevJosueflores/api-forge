@@ -43,6 +43,26 @@ official Claude Code/Anthropic connector. Claude Code integration is the priorit
 roadmap track; API Forge does not claim an official Claude Code connector or real
 Claude Code credits today. See [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md).
 
+## See it work
+
+Run the real demo from the repository root:
+
+```bash
+PYTHONPATH=src python3 -m api_forge demo --db demo.db
+PYTHONPATH=src python3 -m api_forge scan --db demo.db
+PYTHONPATH=src python3 -m api_forge openapi --db demo.db --out openapi.json
+PYTHONPATH=src python3 -m api_forge serve --db demo.db --host 127.0.0.1 --port 8000
+```
+
+Then `curl http://127.0.0.1:8000/health` returns
+`{"status": "ok", "connector": "sqlite"}`, and `/api/authors` returns the real
+rows from the generated SQLite database. Create returns `201`, patch `200`,
+and delete `204`; adding a table while the server runs exposes it after the
+schema-refresh interval without a restart.
+
+The full reproducible walkthrough, expected outputs, OpenAPI paths, test/CI
+details, and honest limits are in [docs/PROOF.md](docs/PROOF.md).
+
 ## Architecture
 
 ```text
