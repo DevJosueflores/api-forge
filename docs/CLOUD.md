@@ -1,10 +1,11 @@
-# Cloud deployment and consumption
+# Generic cloud deployment (secondary infrastructure)
 
-Cloud integrations are API Forge's priority contribution track. The current
-MVP provides a generic container/OpenAPI path; it does **not** yet include a
-tested adapter for a specific cloud provider, Muse, or another AI platform.
-Provider-specific work should land as reviewed connectors, deployment recipes,
-or clients with reproducible tests.
+Claude integration is API Forge's priority contribution track; see
+[CLAUDE.md](CLAUDE.md). This document covers only the secondary, generic
+container/OpenAPI deployment path. The current MVP does **not** yet include a
+tested adapter for a specific cloud provider or an official Claude/Anthropic
+connector. Provider-specific work should land as reviewed connectors,
+deployment recipes, or clients with reproducible tests.
 
 ## Run with Docker Compose (local demo)
 
@@ -53,7 +54,7 @@ API_FORGE_DB=/data/app.db API_FORGE_HOST=0.0.0.0 PORT=9000 \
   api-forge serve
 ```
 
-## How cloud and AI platforms consume the API
+## How Claude clients and other platforms consume the deployed API
 
 1. Deploy API Forge behind the platform's reviewed TLS/authentication controls.
 2. Point the platform or client generator at `GET /openapi.json`.
@@ -64,8 +65,9 @@ API_FORGE_DB=/data/app.db API_FORGE_HOST=0.0.0.0 PORT=9000 \
    and regenerates `/openapi.json` without restarting; clients should refresh
    their imported OpenAPI document to discover new tables/columns.
 
-This generic OpenAPI contract is the integration surface available today. A
-named provider/AI adapter is only supported after it is implemented and tested;
+This generic OpenAPI contract is the integration surface available today. An
+official Claude/Anthropic adapter is only supported after it is implemented
+and tested through official, permitted surfaces;
 prepared work is listed in [CONTRIBUTOR_ISSUES.md](CONTRIBUTOR_ISSUES.md).
 
 ## Production warning

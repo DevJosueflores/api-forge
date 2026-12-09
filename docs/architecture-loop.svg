@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
   <title id="title">API Forge architecture loop</title>
-  <desc id="desc">Connectors scan real structure, the API Forge core normalizes the schema, and generates OpenAPI plus a real API for cloud, Muse, and other platforms.</desc>
+  <desc id="desc">Connectors scan real structure, the API Forge core normalizes the schema, and generates OpenAPI plus a real API primarily for Claude and other platforms.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
@@ -67,8 +67,8 @@
   <rect class="box" x="1018" y="170" width="140" height="160"/>
   <circle cx="1088" cy="218" r="30" fill="none" stroke="#000" stroke-width="3"/>
   <path class="thin" d="M1058 218 h60 M1088 188 c18 20 18 40 0 60 M1088 188 c-18 20-18 40 0 60"/>
-  <text class="label" x="1088" y="292">CLOUD</text>
-  <text class="small" style="font-size:15px" x="1088" y="316">Muse · platforms</text>
+  <text class="label" x="1088" y="292">CLAUDE</text>
+  <text class="small" style="font-size:15px" x="1088" y="316">priority · platforms</text>
 
   <!-- Moving packets -->
   <circle r="8" fill="#000"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>

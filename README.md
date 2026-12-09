@@ -2,10 +2,10 @@
 
 **Connectors meet. Structure is scanned. A real API is forged.**
 
-![API Forge architecture loop: connectors scan schema into the core, generating OpenAPI and a real API for cloud, Muse, and other platforms](docs/architecture-loop.svg)
+![API Forge architecture loop: connectors scan schema into the core, generating OpenAPI and a real API primarily for Claude and other platforms](docs/architecture-loop.svg)
 
-API Forge is a Python project for generating a real HTTP API from the real
-structure of a connected source. It is not a mock or synthetic API generator:
+API Forge is a Python project, built primarily for Claude workflows, for
+generating a real HTTP API from the real structure of a connected source. It is not a mock or synthetic API generator:
 the first connector scans an actual SQLite database, normalizes its tables,
 columns, types, primary keys, and foreign keys, generates an OpenAPI 3.1
 document from that scan, and serves real CRUD operations against the database.
@@ -25,21 +25,23 @@ Alpha MVP (`0.1.0`). Implemented today:
 - Live schema refresh: new tables/columns appear in the API and OpenAPI
   document without restarting (1-second cache by default; configurable).
 - Generic Docker/Compose deployment path with environment variables and a
-  `/health` healthcheck; see [docs/CLOUD.md](docs/CLOUD.md).
+  `/health` healthcheck; see [docs/CLOUD.md](docs/CLOUD.md). Generic cloud deployment is supporting
+  infrastructure, not the primary integration target.
 - Credit ledger (append-only, hash-chained) that only records `earn` entries
   from real, verifiable events (official reward/referral/marketplace,
   verified savings, or official provider balance) with evidence, rule, and
   idempotency key, plus balances, low-budget alerts, and routing advice;
   see [docs/CREDITS.md](docs/CREDITS.md). No synthetic credit, no farming,
   no bypassing provider limits.
-- Contributor structure for connectors, cloud/platform integrations, security,
+- Contributor structure for Claude integration, connectors, security,
   OpenAPI, docs, and translations.
 - Automated tests, including real HTTP CRUD and schema refresh against a
   temporary SQLite database.
 
-Not implemented yet: PostgreSQL, MySQL, cloud database, authentication, or
-platform-specific Muse/cloud connectors. Those belong on the roadmap below;
-API Forge does not claim support for them today.
+Not implemented yet: PostgreSQL, MySQL, cloud database, authentication, or an
+official Claude/Anthropic connector. Claude integration is the priority
+roadmap track; API Forge does not claim an official Claude connector or real
+Claude credits today. See [docs/CLAUDE.md](docs/CLAUDE.md).
 
 ## Architecture
 
@@ -61,8 +63,8 @@ A connector implements `api_forge.connectors.base.Connector`:
 - Identifiers must come from the scanned allowlist.
 - Values must be parameterized.
 
-New connectors register a factory in `ConnectorRegistry`, so cloud and
-platform integrations can meet the same core without changing the HTTP layer.
+New connectors register a factory in `ConnectorRegistry`, so Claude and
+other platform integrations can meet the same core without changing the HTTP layer.
 See [docs/CONNECTORS.md](docs/CONNECTORS.md) for the connector contract and
 [CONTRIBUTING.md](CONTRIBUTING.md) for contribution tracks. Forks and pull
 requests are welcome; merging requires maintainer review and approval.
@@ -115,9 +117,10 @@ exposing `/credits`, `/credits/history`, `/credits/entries`, and
 `/credits/route`. Earn entries require real-event evidence; without an
 official provider adapter connected, no external credit is claimed.
 
-Cloud/AI platforms consume the generated OpenAPI 3.1 document and JSON CRUD
-routes. No provider-specific cloud or AI adapter is claimed yet; see
-[docs/CLOUD.md](docs/CLOUD.md).
+Claude-oriented clients and other AI platforms can consume the generated
+OpenAPI 3.1 document and JSON CRUD routes. No official Claude/Anthropic
+adapter is claimed yet; see [docs/CLAUDE.md](docs/CLAUDE.md). Generic cloud
+deployment remains secondary infrastructure; see [docs/CLOUD.md](docs/CLOUD.md).
 
 Without installing, run from the repository root with:
 
@@ -169,16 +172,17 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ## Roadmap
 
-Cloud integrations are the priority track:
+Claude integration is the priority track:
 
-1. Reviewed cloud deployment recipes and provider/platform adapters, each with
-   reproducible tests before support is claimed.
+1. Reviewed Claude integration recipes/adapters built on official, permitted
+   Anthropic surfaces, each with reproducible tests before support is claimed.
+   Generic cloud deployment recipes are secondary supporting infrastructure.
 2. PostgreSQL connector with information-schema scanning.
 3. MySQL connector with the same normalized model.
 4. Optional authentication and per-table authorization policies.
 5. Relationship expansion and filtering/sorting with allowlisted fields.
 6. Typed clients generated from OpenAPI, starting with TypeScript.
-7. Official, permitted provider credit/budget adapters (reward, referral,
+7. Official, permitted Claude/provider credit and budget adapters (reward, referral,
    marketplace, official balance) and transactional credit
    storage for multi-process deployments.
 

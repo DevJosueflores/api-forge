@@ -1,9 +1,11 @@
 # Credits from real connector events
 
-The goal is real: connectors and platforms work together so completed work
-can earn usable credit through mechanisms that actually exist, balances add
-up across connectors, low balances raise alerts, and tasks route to
-alternative connectors to minimize consumption.
+The priority goal is Claude: connectors and platforms work together so
+completed work can earn or preserve usable credit for Claude through
+mechanisms that actually exist, balances add up across connectors, low
+balances raise alerts, and tasks route to alternative connectors to minimize
+Claude consumption. No official Claude/Anthropic connector or real Claude
+credits exist in API Forge yet.
 
 ## The non-negotiable rule
 
@@ -48,13 +50,13 @@ api-forge credits --ledger credits.jsonl earn local 100 \
   --evidence-id receipt-2026-001 \
   --rule "completed local task avoided provider cost" \
   --idempotency-key scan-2026-001
-api-forge credits --ledger credits.jsonl spend cloud-a 12 \
+api-forge credits --ledger credits.jsonl spend claude 12 \
   --reason "routed task cost" --task summarize
 api-forge credits --ledger credits.jsonl balance --threshold 40
-api-forge credits --ledger credits.jsonl history --account cloud-a
+api-forge credits --ledger credits.jsonl history --account claude
 api-forge credits --ledger credits.jsonl verify
 api-forge credits --ledger credits.jsonl route \
-  --candidate cloud-a:12:40 --candidate local:3:0
+  --candidate claude:12:40 --candidate local:3:0
 ```
 
 ## HTTP
@@ -69,7 +71,7 @@ API_FORGE_CREDITS_LEDGER=credits.jsonl api-forge serve --db demo.db
 | Method | Route | Meaning |
 | --- | --- | --- |
 | `GET` | `/credits?threshold=40` | Balances and low-budget alerts |
-| `GET` | `/credits/history?account=cloud-a&limit=100` | Ledger history |
+| `GET` | `/credits/history?account=claude&limit=100` | Ledger history |
 | `POST` | `/credits/entries` | Append a spend, or an evidenced earn |
 | `POST` | `/credits/route` | Routing advice for candidate costs |
 

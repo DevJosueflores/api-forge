@@ -29,13 +29,16 @@ Add allowlisted filters/sorting and stable pagination semantics without letting
 clients inject identifiers or operators. Document the query language in
 OpenAPI and test invalid fields/operators.
 
-## 5. Cloud deployment recipes and adapters (priority)
+## 5. Claude integration recipes and adapters (priority)
 
-Add reviewed deployment examples/adapters for one cloud/container/AI platform
-at a time, building on `docs/CLOUD.md`, Docker/Compose, environment variables,
-`/health`, and OpenAPI consumption. Include TLS, authentication in front of the
-server, secret handling, and a reproducible smoke/integration test. Do not
-claim named provider support or production readiness without that evidence.
+Build the priority Claude integration track from `docs/CLAUDE.md`: reviewed
+recipes/adapters that let Claude-oriented clients consume API Forge through
+official, permitted Anthropic surfaces and the generated OpenAPI/HTTP API.
+Include authentication in front of the server, secret handling, and a
+reproducible smoke/integration test. Generic cloud/container deployment
+recipes are secondary supporting infrastructure. Do not claim an official
+Claude/Anthropic connector, named provider support, or production readiness
+without implemented, tested evidence.
 
 ## 6. TypeScript client
 
@@ -55,14 +58,17 @@ Explore safe, opt-in expansion of foreign-key relationships with depth/result
 limits, allowlisted relations, OpenAPI documentation, and tests for cycles and
 missing referenced rows.
 
-## 9. Real credits from official connector events
+## 9. Real credits for Claude from official connector events (priority)
 
-Build adapters so connectors earn usable credit only through real, official
-mechanisms (provider reward/referral/marketplace programs, verified savings,
-or official balances via permitted APIs). Every credited event must carry
+Build adapters so connectors can earn or preserve usable credit for Claude
+only through real, official mechanisms (official Anthropic/provider
+reward/referral/marketplace programs where they exist, verified savings, or
+official balances via permitted APIs). No official Claude connector or real
+Claude credits exist in API Forge yet. Every credited event must carry
 evidence/receipt, origin, rule, and idempotency key; balances sum across
 connectors, low balances alert, and routing minimizes consumption. Also:
 transactional storage for multi-process writers, richer cost models, and
-alert webhooks. No farming, synthetic credit presented as real, or bypassing
+alert webhooks. No farming, synthetic credit presented as real Claude credit,
+or bypassing
 quotas/terms. Include tests for evidence validation, duplicate events,
 tamper detection, insufficient balance, and routing. See `docs/CREDITS.md`.
