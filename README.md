@@ -12,6 +12,30 @@ document from that scan, and serves real CRUD operations against the database.
 
 The core uses only the Python standard library.
 
+## How it works
+
+1. **Connect** — a connector reaches a real source system. Today that is a
+   real SQLite database file; PostgreSQL and MySQL are roadmap connectors.
+2. **Scan** — the connector reads the real structure: tables, columns, types,
+   primary keys, and foreign keys. Nothing is invented or hard-coded per table.
+3. **Normalize** — API Forge turns that scan into one internal schema model
+   with an allowlist of tables and columns that may be exposed.
+4. **Generate** — from the normalized schema it generates an OpenAPI 3.1
+   document (`openapi.json` / `/openapi.json`) describing every route.
+5. **Serve** — a real HTTP server exposes CRUD routes such as
+   `GET /api/authors` and `POST /api/authors`, reading and writing the actual
+   database. Create returns `201`, patch `200`, delete `204`.
+6. **Refresh live** — if the schema changes while the server runs (for
+   example a new table), the API and OpenAPI document pick it up after the
+   refresh interval, without restarting.
+7. **Support Claude Code** — Claude Code is the priority consumer/integration
+   target for the generated OpenAPI + JSON API. No official Claude
+   Code/Anthropic connector is claimed yet; see
+   [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md).
+
+In short: **real source → connector scan → normalized schema → OpenAPI 3.1 →
+real CRUD API → Claude Code and other platforms.**
+
 ## Status
 
 Alpha MVP (`0.1.0`). Implemented today:
@@ -43,25 +67,61 @@ official Claude Code/Anthropic connector. Claude Code integration is the priorit
 roadmap track; API Forge does not claim an official Claude Code connector or real
 Claude Code credits today. See [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md).
 
-## See it work
+## Run it yourself
 
-Run the real demo from the repository root:
+Anyone can clone the repository and run the real thing. You need Python
+3.10+ and Git; the core has zero third-party dependencies, so no install
+step is required for this walkthrough.
 
 ```bash
+git clone https://github.com/DevJosueflores/api-forge.git
+cd api-forge
+
+# 1. Create a real demo SQLite database (authors + books)
 PYTHONPATH=src python3 -m api_forge demo --db demo.db
+# Expected: Demo database created: demo.db
+
+# 2. Scan its real structure (tables, columns, PKs, FKs)
 PYTHONPATH=src python3 -m api_forge scan --db demo.db
+# Expected: connector "sqlite" with tables "authors" and "books"
+
+# 3. Generate the OpenAPI 3.1 document from the scan
 PYTHONPATH=src python3 -m api_forge openapi --db demo.db --out openapi.json
-PYTHONPATH=src python3 -m api_forge serve --db demo.db --host 127.0.0.1 --port 8000
+# Expected: OpenAPI document written: openapi.json
+#           (openapi: 3.1.0, paths /api/authors, /api/books, /health, ...)
+
+# 4. Run the test suite (13 tests: scan, OpenAPI, real HTTP CRUD,
+#    live schema refresh, CLI, credit ledger)
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+# Expected: Ran 13 tests ... OK
 ```
 
-Then `curl http://127.0.0.1:8000/health` returns
-`{"status": "ok", "connector": "sqlite"}`, and `/api/authors` returns the real
-rows from the generated SQLite database. Create returns `201`, patch `200`,
-and delete `204`; adding a table while the server runs exposes it after the
-schema-refresh interval without a restart.
+Then serve the generated API (terminal 1):
 
-The full reproducible walkthrough, expected outputs, OpenAPI paths, test/CI
-details, and honest limits are in [docs/PROOF.md](docs/PROOF.md).
+```bash
+PYTHONPATH=src python3 -m api_forge serve --db demo.db --host 127.0.0.1 --port 8000
+# Expected: API Forge serving on http://127.0.0.1:8000 (Ctrl+C to stop)
+```
+
+And call it from terminal 2:
+
+```bash
+curl http://127.0.0.1:8000/health
+# Expected: {"status": "ok", "connector": "sqlite"}
+
+curl http://127.0.0.1:8000/api/authors
+# Expected: [{"id": 1, "name": "Ada Lovelace", ...},
+#            {"id": 2, "name": "Grace Hopper", ...}]
+
+curl http://127.0.0.1:8000/openapi.json
+# Expected: the generated OpenAPI 3.1 document
+```
+
+Create, patch, and delete write to the real database and return `201`,
+`200`, and `204`. Adding a table while the server runs exposes it after the
+schema-refresh interval without a restart. The full reproducible walkthrough
+with expected outputs, OpenAPI paths, test/CI details, and honest limits is
+in [docs/PROOF.md](docs/PROOF.md).
 
 ## Architecture
 
@@ -88,6 +148,46 @@ other platform integrations can meet the same core without changing the HTTP lay
 See [docs/CONNECTORS.md](docs/CONNECTORS.md) for the connector contract and
 [CONTRIBUTING.md](CONTRIBUTING.md) for contribution tracks. Forks and pull
 requests are welcome; merging requires maintainer review and approval.
+
+## Repository map
+
+| Path | What it is |
+| --- | --- |
+| `src/api_forge/cli.py` | CLI entry point: `demo`, `scan`, `openapi`, `serve` |
+| `src/api_forge/connectors/` | Connector contract (`base.py`), registry (`registry.py`), and the real SQLite connector (`sqlite.py`) |
+| `src/api_forge/models.py` | Normalized schema model every connector scans into |
+| `src/api_forge/openapi.py` | OpenAPI 3.1 generation from the scanned schema |
+| `src/api_forge/server.py` | Real HTTP CRUD server, `/health`, `/openapi.json`, live schema refresh |
+| `src/api_forge/credits.py` | Append-only, hash-chained credit ledger (real events only) |
+| `src/api_forge/demo.py` | Creates the demo SQLite database (`authors` + `books`) |
+| `tests/` | 13 tests: scanning, OpenAPI, real HTTP CRUD, schema refresh, CLI, credits |
+| `examples/demo.py` | Create the demo database from Python instead of the CLI |
+| `docs/PROOF.md` | Reproducible proof walkthrough with expected outputs |
+| `docs/CLAUDE_CODE.md` | Priority Claude Code integration track and its honest limits |
+| `docs/CONNECTORS.md` | Connector contract and lifecycle guide |
+| `docs/CREDITS.md` | Credit-ledger rules: real, verifiable events only |
+| `docs/CONTRIBUTOR_ISSUES.md` | Prepared contribution scopes behind the GitHub Issues |
+| `docs/CLOUD.md` | Secondary generic deployment notes (Docker/Compose) |
+| `docs/architecture-loop-claude-code.svg` | The black-and-white architecture loop at the top of this README |
+| `.github/workflows/ci.yml` | CI: test suite on Python 3.10–3.13 for pushes and PRs |
+| `.github/ISSUE_TEMPLATE/` | Bug, feature, and new-connector issue templates |
+| `Dockerfile`, `compose.yaml` | Generic container path with `/health` healthcheck |
+| `CONTRIBUTING.md` | Contribution tracks and pull-request rules |
+
+**Where contributors start:** run [Run it yourself](#run-it-yourself), read
+[docs/PROOF.md](docs/PROOF.md), then pick a track in
+[CONTRIBUTING.md](CONTRIBUTING.md) or a GitHub Issue.
+
+**Adding a connector:** implement the contract in
+`src/api_forge/connectors/<name>.py` (start from
+[docs/CONNECTORS.md](docs/CONNECTORS.md)), register its factory in
+`src/api_forge/connectors/registry.py`, export it from
+`src/api_forge/connectors/__init__.py`, and add tests in `tests/`.
+
+**Adding a Claude Code integration:** start from
+[docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md); build on the generated
+OpenAPI/HTTP surface and official, permitted Anthropic surfaces, with a
+reproducible test before support is claimed.
 
 ## Quickstart
 
