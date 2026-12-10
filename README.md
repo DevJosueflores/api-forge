@@ -75,6 +75,8 @@ Anyone can clone the repository and run the real thing. You need Python
 3.10+ and Git; the core has zero third-party dependencies, so no install
 step is required for this walkthrough.
 
+[دليل البدء السريع بالعربية](docs/QUICKSTART.ar.md) · Arabic quickstart.
+
 ```bash
 git clone https://github.com/DevJosueflores/api-forge.git
 cd api-forge
